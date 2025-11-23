@@ -1,4 +1,4 @@
-package com.radaspot.radarspot;
+package com.example.radarspot;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
