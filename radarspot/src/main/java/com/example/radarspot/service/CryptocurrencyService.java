@@ -50,7 +50,11 @@ public class CryptocurrencyService implements CrudService<Cryptocurrency, Long, 
 
     @Override
     public Page<CryptocurrencyDTO> getAll(Pageable pageable, String filter) {
-        // Implement filter logic if needed, for now return all
+        if (filter != null && !filter.isEmpty()) {
+            return cryptocurrencyRepository
+                    .findByNameContainingIgnoreCaseOrSymbolContainingIgnoreCase(filter, filter, pageable)
+                    .map(this::mapToDTO);
+        }
         return cryptocurrencyRepository.findAll(pageable).map(this::mapToDTO);
     }
 

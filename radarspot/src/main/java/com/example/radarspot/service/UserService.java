@@ -37,16 +37,8 @@ public class UserService implements CrudService<User, Long, UserDTO> {
 
     @Override
     public Page<UserDTO> getAll(Pageable pageable, String filter) {
-        // Simple filter by name if provided
         if (filter != null && !filter.isEmpty()) {
-            // This would require a custom specification or query, for simplicity returning
-            // all or filtering in memory if small
-            // Implementing a basic specification here would be better but let's stick to
-            // basic JPA for now or add Specification
-            // Let's assume filter is not fully implemented for User in this step to save
-            // time, or just return all.
-            // Actually, let's implement a simple findAll.
-            return userRepository.findAll(pageable).map(this::mapToDTO);
+            return userRepository.findByNameContainingIgnoreCase(filter, pageable).map(this::mapToDTO);
         }
         return userRepository.findAll(pageable).map(this::mapToDTO);
     }

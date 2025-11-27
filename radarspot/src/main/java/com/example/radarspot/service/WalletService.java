@@ -42,6 +42,9 @@ public class WalletService implements CrudService<Wallet, Long, WalletDTO> {
 
     @Override
     public Page<WalletDTO> getAll(Pageable pageable, String filter) {
+        if (filter != null && !filter.isEmpty()) {
+            return walletRepository.findByNameContainingIgnoreCase(filter, pageable).map(this::mapToDTO);
+        }
         return walletRepository.findAll(pageable).map(this::mapToDTO);
     }
 
