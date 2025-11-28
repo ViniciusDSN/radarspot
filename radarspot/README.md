@@ -13,8 +13,7 @@ This is a backend service for a cryptocurrency portfolio management application.
 ## Setup
 1. Clone the repository.
 2. Ensure you have Java 17 installed.
-3. Configure the `.env` file (or `application.properties`) if needed.
-4. Run the application:
+3. Run the application:
    ```sh
    ./mvnw spring-boot:run
    ```
